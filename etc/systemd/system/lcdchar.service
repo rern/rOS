@@ -1,9 +1,0 @@
-[Unit]
-Description=Character LCD
-After=mpd.service
-
-[Service]
-ExecStart=/srv/http/bash/lcdchar.py
-
-[Install]
-WantedBy=multi-user.target
