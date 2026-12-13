@@ -107,8 +107,8 @@ echo $RELEASE > $diraddons/r1
 cat << EOF > $dirmpd/counts
 {
   "song"      : 0
-, "playlists" : 0
-, "webradio"  : $( find -L $dirwebradio -type f -name data | wc -l )
+, "playlists" : 0\
+$( countRadio )
 }
 EOF
 mv "$dirwebradio/Radio Paradise - Beyond"{,...}
