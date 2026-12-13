@@ -53,8 +53,10 @@ fi
 if selected cache; then
 	bar Clear browser, man and package cache ...
 	rm -f /boot/*.pacnew
-	find /root -mindepth 1 -delete
-	touch /root/{.bash,.php,.python}_history
+	for d in home/alarm root; do
+		find /$d -mindepth 1 -delete
+		touch /$d/{.bash,.php,.python}_history
+	done
 	rm -rf /usr/share/{doc,gtk-doc,help,info,man}
 	rm -f /var/cache/pacman/pkg/*
 fi
