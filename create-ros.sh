@@ -104,12 +104,13 @@ find / -maxdepth 1 -type f -delete
 mv $dirbash/status{.$arch,}
 rm $dirbash/status.{a*,sh}
 echo $RELEASE > $diraddons/r1
-counts='{
+cat << EOF > $dirmpd/counts
+{
   "song"      : 0
-, "playlists" : 0'
-counts+="$( countRadio )
-}"
-echo "$counts" > $dirmpd/counts
+, "playlists" : 0
+, "webradio"  : $( find $dirwebradio/* -type d | wc -l )
+}
+EOF
 mv "$dirwebradio/Radio Paradise - Beyond"{,...}
 # alsa
 control=$( amixer scontrols | cut -d"'" -f2 )
