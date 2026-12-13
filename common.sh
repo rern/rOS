@@ -240,7 +240,7 @@ udisk2Toggle() {
 	if [[ $1 == off ]] && systemctl -q is-active udisks2; then
 		systemctl stop udisks2
 		systemctl mask --runtime udisks2 &> /dev/null
-	elif[[ $1 == on ]] && ! systemctl -q is-active udisks2; then
+	elif [[ $1 == on ]] && ! systemctl -q is-active udisks2; then
 		systemctl unmask --runtime udisks2 &> /dev/null
 		systemctl start udisks2
 	fi
