@@ -84,7 +84,7 @@ Retry?
 }
 dialog.sd() {
 	local dev dev_gib l p s
-	udisk2Toggle
+	udisk2Toggle off
 #............................ (no --sleep 1)
 	dialog $option --infobox "
 $logo
@@ -111,7 +111,7 @@ Insert $sd_usb
 		p=p
 	fi
 	echo $dev $dev${p}1 $dev${p}2
-	udisk2Toggle
+	udisk2Toggle on
 }
 dialog.splash() {
 	local h l line lines txt w
@@ -237,11 +237,10 @@ trapExit() {
 udisk2Toggle() {
 	! pidof systemd &> /dev/null && return
 #..............................................................................
-	if systemctl -q is-active udisks2; then
-		udisk2_active=1
+	if [[ $1 == off ]] && systemctl -q is-active udisks2; then
 		systemctl stop udisks2
 		systemctl mask --runtime udisks2 &> /dev/null
-	elif [[ $udisk2_active ]]; then
+	elif[[ $1 == on ]] && ! systemctl -q is-active udisks2; then
 		systemctl unmask --runtime udisks2 &> /dev/null
 		systemctl start udisks2
 	fi
