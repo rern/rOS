@@ -38,13 +38,7 @@ fi
 if selected database; then
 	bar Reset MPD database ...
 	find $dirdata/mpd -maxdepth 1 ! -name radio -exec rm {} +
-	cat << EOF > $dirdata/mpd/counts
-{
-  "song"      : 0
-, "playlists" : 0
-, "webradio"  : $( find $dirdata/webradio -maxdepth 1 -type f | wc -l )
-}
-EOF
+	countsReset
 fi
 if selected directory; then
 	bar Reset user data directory ...
