@@ -37,7 +37,7 @@ if [[ -e /bin/firefox ]]; then
 fi
 if selected database; then
 	bar Reset MPD database ...
-	find $dirdata/mpd -maxdepth 1 ! -name radio -exec rm {} +
+	rm -f $dirdata/mpd/*
 	countsReset
 fi
 if selected directory; then
