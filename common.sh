@@ -31,13 +31,20 @@ commandExists() {
 	command -v $1 &> /dev/null && return 0
 }
 countsReset() { # countRadio - count and update $dirmpd/radio
+	local f i list
+	for f in /srv/http/data/webradio/*/data; do
+		(( i++ ))
+		list+="
+$( head -n 1 "$f" )^^$( dirname "$f" )"
+	done
 	cat << EOF > $dirmpd/counts
 {
   "song"      : 0
-, "playlists" : 0\
-$( countRadio )
+, "playlists" : 0
+, "webradio"  : $i
 }
 EOF
+	awk NF <<< $list > /srv/http/data/mpd/radio
 }
 dialog.error_exit() {
 	dialog $opt_msg "
