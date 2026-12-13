@@ -59,7 +59,7 @@ pacman-key --populate archlinuxarm
 systemctl restart systemd-timesyncd # force time sync
 systemctl start systemd-random-seed # fill entropy pool (fix - kernel entropy pool is not initialized)
 #............................
-banner Upgrade and Install Packages
+banner Upgrade and Install Packagesfind -L $dirwebradio -type f -name data | wc -l
 for n in amdgpu broadcom intel liquidio marvell mellanox nfp nvidia qcom qlogic radeon linux-aarch64 linux-firmware uboot-raspberrypi; do
 	[[ ${n:0:1} != [lu] ]] && n="linux-firmware-$n"
 	pacman -Qq $n &> /dev/null && remove+="$n "
@@ -108,7 +108,7 @@ cat << EOF > $dirmpd/counts
 {
   "song"      : 0
 , "playlists" : 0
-, "webradio"  : $( find $dirwebradio/* -type d | wc -l )
+, "webradio"  : $( find -L $dirwebradio -type f -name data | wc -l )
 }
 EOF
 mv "$dirwebradio/Radio Paradise - Beyond"{,...}
