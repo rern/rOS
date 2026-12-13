@@ -104,7 +104,6 @@ find / -maxdepth 1 -type f -delete
 mv $dirbash/status{.$arch,}
 rm $dirbash/status.{a*,sh}
 echo $RELEASE > $diraddons/r1
-countsReset
 mv "$dirwebradio/Radio Paradise - Beyond"{,...}
 # alsa
 control=$( amixer scontrols | cut -d"'" -f2 )

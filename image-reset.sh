@@ -38,7 +38,6 @@ fi
 if selected database; then
 	bar Reset MPD database ...
 	rm -f $dirdata/mpd/*
-	countsReset
 fi
 if selected directory; then
 	bar Reset user data directory ...
