@@ -30,6 +30,15 @@ BR.unmount() {
 commandExists() {
 	command -v $1 &> /dev/null && return 0
 }
+countsReset() { # countRadio - count and update $dirmpd/radio
+	cat << EOF > $dirmpd/counts
+{
+  "song"      : 0
+, "playlists" : 0\
+$( countRadio )
+}
+EOF
+}
 dialog.error_exit() {
 	dialog $opt_msg "
 $warn Error:
