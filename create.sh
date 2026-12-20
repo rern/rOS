@@ -154,7 +154,7 @@ dialog.download() {
 list_features="\
 BlueALSA   - Bluetooth audio              : bluealsa bluez bluez-utils python-dbus python-gobject python-requests
 CamillaDSP - Digital signal processor     : camilladsp python-websocket-client
-Firefox    - Browser on RPi screen        : firefox matchbox-window-manager plymouth-lite-rbp-git upower xf86-video-fbturbo
+Firefox    - Browser on RPi screen        : firefox matchbox-window-manager plymouth-lite-rbp-git upower
 iwd        - RPi access point             : iwd
 Samba      - File sharing                 : samba
 Shairport  - AirPlay renderer             : shairport-sync
