@@ -140,16 +140,29 @@ if [[ -e /bin/firefox ]]; then
 {
 	"policies": {
 		"DisableAppUpdate": true,
+		"DisableFirefoxAccounts": true,
 		"DisableFirefoxStudies": true,
+		"DisableFormHistory": true,
+		"DisablePocket": true,
 		"DisableTelemetry": true,
 		"DontCheckDefaultBrowser": true,
+		"HardwareAcceleration": false,
+		"OfferToSaveLogins": false,
 		"OverrideFirstRunPage": "",
+		"PasswordManagerEnabled": false,
 		"SkipOnboarding": true,
 		"Preferences": {
-			"browser.startup.homepage_override.mstone": "ignore",
+			"accessibility.force_disabled": 1,
+			"browser.cache.disk.enable": false,
+			"browser.newtabpage.activity-stream.feeds.telemetry": false,
+			"browser.preferences.defaultPerformanceSettings.enabled": false,
+			"browser.sessionhistory.max_total_viewers": 0,
+			"browser.sessionstore.interval": 600000,
 			"browser.sessionstore.resume_from_crash": false,
-			"layout.css.prefers-color-scheme.content-override": 0,
-			"layout.css.devPixelsPerPx": "1.00"
+			"browser.startup.homepage_override.mstone": "ignore",
+			"dom.ipc.processCount": 1,
+			"layout.css.devPixelsPerPx": "1.00",
+			"layout.css.prefers-color-scheme.content-override": 0
 		}
 	}
 }
