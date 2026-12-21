@@ -16,7 +16,7 @@
 | 2B      | `04`      | :no_entry: |        | BCM2836   | Cortex-A7 x 4    | 0.9      | `1`      |
 |         |           |       |        |           |                  |          |          |
 | **ARMv8-A** (64/32bit)                                                                    |
-| Zero 2W | `12`      |       | :no_entry: | RP3A0     | Cortex-A53 x 4   | 1        | `2`      |
+| Zero 2W | `12`      |       | :no_entry: | BCM2837A1 (RP3A0) | Cortex-A53 x 4   | 1        | `2`      |
 |         |           |       |        |           |                  |          |          |
 | 2B 1.2  | `04`      | :no_entry: |        | BCM2837   | ↑                | 0.9      | ↑        |
 | 3B      | `08`      |       |        | ↑         | ↑                | 1.2      | ↑        |
