@@ -136,41 +136,11 @@ if [[ -e /bin/firefox ]]; then
 	echo MOZ_USE_XINPUT2 DEFAULT=1 >> /etc/security/pam_env.conf # fix touch scroll
 	chmod 775 /etc/X11/xorg.conf.d                               # fix permission for rotate file
 	mv /usr/share/X11/xorg.conf.d/{10,45}-evdev.conf             # reorder
-	cat << EOF > /lib/firefox/distribution/policies.json
-{
-	"policies": {
-		"DisableAppUpdate": true,
-		"DisableFirefoxAccounts": true,
-		"DisableFirefoxStudies": true,
-		"DisableFormHistory": true,
-		"DisablePocket": true,
-		"DisableTelemetry": true,
-		"DontCheckDefaultBrowser": true,
-		"HardwareAcceleration": false,
-		"OfferToSaveLogins": false,
-		"OverrideFirstRunPage": "",
-		"PasswordManagerEnabled": false,
-		"SkipOnboarding": true,
-		"Preferences": {
-			"accessibility.force_disabled": 1,
-			"browser.cache.disk.enable": false,
-			"browser.newtabpage.activity-stream.feeds.telemetry": false,
-			"browser.preferences.defaultPerformanceSettings.enabled": false,
-			"browser.sessionhistory.max_total_viewers": 0,
-			"browser.sessionstore.interval": 600000,
-			"browser.sessionstore.resume_from_crash": false,
-			"browser.startup.homepage_override.mstone": "ignore",
-			"dom.ipc.processCount": 1,
-			"layout.css.devPixelsPerPx": "1.00",
-			"layout.css.prefers-color-scheme.content-override": 0
-		}
-	}
-}
-EOF
 else
 	cmdline_txt=${cmdline_txt/tty3*/tty1}
 	config_txt=$( sed '/hdmi_force_hotplug/ d' <<< $config_txt )
 	rm -f $dir_systemd/{bootsplash,localbrowser}* $dirsystem/localbrowser.conf
+	rm -rf /lib/firefox
 fi
 # iwd
 if [[ -e /bin/iwctl ]]; then

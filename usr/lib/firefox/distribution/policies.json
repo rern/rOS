@@ -1,0 +1,32 @@
+{
+	"policies": {
+		"DisableAppUpdate": true,
+		"DisableFirefoxAccounts": true,
+		"DisableFirefoxStudies": true,
+		"DisableFormHistory": true,
+		"DisablePocket": true,
+		"DisableTelemetry": true,
+		"DontCheckDefaultBrowser": true,
+		"HardwareAcceleration": false,
+		"OfferToSaveLogins": false,
+		"OverrideFirstRunPage": "",
+		"PasswordManagerEnabled": false,
+		"SkipOnboarding": true,
+		"Preferences": {
+			"accessibility.force_disabled": { "Value": 1, "Status": "locked", "Type": "number" },
+			"browser.cache.disk.enable": false,
+			"browser.newtabpage.activity-stream.feeds.telemetry": false,
+			"browser.preferences.defaultPerformanceSettings.enabled": false,
+			"browser.sessionhistory.max_total_viewers": { "Value": 0, "Status": "locked", "Type": "number" },
+			"browser.sessionstore.interval": 600000,
+			"browser.sessionstore.resume_from_crash": false,
+			"browser.startup.homepage_override.mstone": "ignore",
+			"dom.ipc.processCount": { "Value": 1, "Status": "locked", "Type": "number" },
+			"dom.ipc.processCount.webIsolated": { "Value": 1, "Status": "locked", "Type": "number" },
+			"dom.ipc.processPrelaunch.enabled": false,
+			"dom.ipc.processPrelaunch.fission.number": { "Value": 0, "Status": "locked", "Type": "number" },
+			"layout.css.devPixelsPerPx": "1.00",
+			"layout.css.prefers-color-scheme.content-override": { "Value": 0, "Status": "locked", "Type": "number" }
+		}
+	}
+}
