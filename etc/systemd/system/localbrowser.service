@@ -6,6 +6,7 @@ After=startup.service
 Type=idle
 User=root
 ExecStart=/usr/bin/startx /srv/http/bash/startx.sh
+ExecStopPost=/usr/bin/ply-image /srv/http/assets/img/splash.png
 
 [Install]
 WantedBy=multi-user.target
