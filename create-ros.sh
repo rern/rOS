@@ -26,7 +26,7 @@ file_mirrorlist=/etc/pacman.d/mirrorlist
 
 packages="\
 alsaequal alsa-utils audiocd-meta cava cronie dosfstools dtc evtest
-gcc gifsicle hdparm hfsprogs imagemagick inetutils iwd jq kid3-common
+gcc gifsicle hdparm imagemagick inetutils iwd jq kid3-common
 lcdchar libgpiod linux-rpi mmc-utils mpc mpd mpd_oled nfs-utils nginx-mainline nss-mdns
 parted php-fpm pkgconf python-smbus2 python-websockets
 raspberrypi-utils sudo udevil websocat wget xorg-xset"
