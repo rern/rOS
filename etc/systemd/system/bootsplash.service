@@ -1,6 +1,7 @@
 [Unit]
-Description = Splash screen on startup
+Description=Splash screen on startup
 DefaultDependencies=no
+RequiresMountsFor=/srv/http/assets/img/splash.png
 After=systemd-vconsole-setup.service
 Before=sysinit.target
 
@@ -10,4 +11,4 @@ RemainAfterExit=yes
 ExecStart=/usr/bin/ply-image /srv/http/assets/img/splash.png
 
 [Install]
-WantedBy=getty.target
+WantedBy=sysinit.target
