@@ -1,0 +1,5 @@
+ACTION=="change", \
+SUBSYSTEM=="drm", \
+ENV{HOTPLUG}=="1", \
+TEST=="/dev/shm/startup", \
+RUN+="/srv/http/bash/settings/player-conf.sh"
