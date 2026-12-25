@@ -1,1 +1,5 @@
-ACTION=="add|remove", SUBSYSTEM=="input", KERNEL=="mouse[0-9]*", ENV{ID_INPUT_MOUSE}=="1", RUN+="/srv/http/bash/settings/features.sh mouse"
+ACTION=="add|remove", \
+SUBSYSTEM=="input", \
+KERNEL=="mouse[0-9]*", \
+ENV{ID_INPUT_MOUSE}=="1", \
+RUN+="/srv/http/bash/settings/features.sh mouse"
