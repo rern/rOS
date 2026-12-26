@@ -1,0 +1,26 @@
+# power on  : add > change
+# insert CD : change
+# eject CD  : change (DISK_EJECT_REQUEST) > change (media gone)
+# power off : remove
+
+SUBSYSTEM!="block", GOTO="audiocd_end"
+KERNEL!="sr[0-9]*", GOTO="audiocd_end"
+ENV{DEVTYPE}!="disk", GOTO="audiocd_end"
+
+# power off
+ACTION=="remove", RUN+="/srv/http/bash/audiocd.sh off", GOTO="audiocd_end"
+
+# keep rw permission across both add and change events
+MODE="0666"
+
+# eject button pressed
+ENV{DISK_EJECT_REQUEST}=="?*", RUN+="/srv/http/bash/audiocd.sh eject", GOTO="audiocd_end"
+
+# power on
+ACTION=="add", RUN+="/srv/http/bash/audiocd.sh on", GOTO="audiocd_end"
+
+# insert / eject / media change
+ACTION=="change", ENV{ID_CDROM_MEDIA_TRACK_COUNT_AUDIO}=="?*", RUN+="/srv/http/bash/audiocd.sh"
+ACTION=="change", ENV{DISK_MEDIA_CHANGE}=="?*", ENV{ID_CDROM_MEDIA}!="?*", RUN+="/srv/http/bash/audiocd.sh notaudiocd"
+
+LABEL="audiocd_end"
