@@ -1,7 +1,7 @@
-KERNEL=="sd[a-z]" \
+KERNEL=="sd[a-z][0-9]*", \
 ACTION=="add", \
 RUN+="/srv/http/bash/settings/system.sh usbadd"
 
-KERNEL=="sd[a-z]" \
+KERNEL=="sd[a-z][0-9]*", \
 ACTION=="remove", \
 RUN+="/srv/http/bash/settings/system.sh usbremove"
