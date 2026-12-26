@@ -1,7 +1,4 @@
-KERNEL=="sd[a-z][0-9]*", \
-ACTION=="add", \
-RUN+="/srv/http/bash/settings/system.sh usbadd"
-
-KERNEL=="sd[a-z][0-9]*", \
-ACTION=="remove", \
-RUN+="/srv/http/bash/settings/system.sh usbremove"
+KERNEL=="sd[a-z]*", \
+ACTION=="add|remove", \
+ENV{ID_FS_USAGE}=="filesystem", \
+RUN+="/srv/http/bash/settings/system.sh usb$env{ACTION}"
