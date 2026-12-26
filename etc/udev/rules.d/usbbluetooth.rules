@@ -2,10 +2,12 @@ ACTION=="add", \
 SUBSYSTEM=="bluetooth", \
 ENV{DEVTYPE}=="host", \
 DEVPATH=="*/usb*/bluetooth/*", \
+TEST=="/dev/shm/startup", \
 RUN+="/srv/http/bash/settings/networks.sh usbbluetoothon"
 
 ACTION=="remove", \
 SUBSYSTEM=="bluetooth", \
 ENV{DEVTYPE}=="host", \
 DEVPATH=="*/usb*/bluetooth/*", \
+TEST=="/dev/shm/startup", \
 RUN+="/srv/http/bash/settings/networks.sh usbbluetoothoff"

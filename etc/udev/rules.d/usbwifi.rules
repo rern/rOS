@@ -1,9 +1,11 @@
 ACTION=="add", \
 SUBSYSTEMS=="usb", \
 SUBSYSTEM=="net", \
+TEST=="/dev/shm/startup", \
 RUN+="/srv/http/bash/settings/networks.sh usbwifion"
 
 ACTION=="remove", \
 SUBSYSTEMS=="usb", \
 SUBSYSTEM=="net", \
+TEST=="/dev/shm/startup", \
 RUN+="/srv/http/bash/settings/networks.sh usbwifioff"

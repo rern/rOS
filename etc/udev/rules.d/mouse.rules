@@ -2,4 +2,5 @@ ACTION=="add|remove", \
 SUBSYSTEM=="input", \
 KERNEL=="mouse[0-9]*", \
 ENV{ID_INPUT_MOUSE}=="1", \
+TEST=="/dev/shm/startup", \
 RUN+="/srv/http/bash/settings/features.sh mouse"
