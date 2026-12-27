@@ -1,4 +1,5 @@
-KERNEL=="sd[a-z]*", \
+KERNEL=="sd[a-z]", \
 ACTION=="add|remove", \
-ENV{ID_FS_USAGE}=="filesystem", \
+ENV{ID_FS_USAGE}!="filesystem", \
+ENV{ID_PART_TABLE_TYPE}!="?*", \
 RUN+="/srv/http/bash/settings/system.sh usb$env{ACTION}"

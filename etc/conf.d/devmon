@@ -1,1 +1,1 @@
-ARGS='--exec-on-drive "/usr/bin/sudo /srv/http/bash/settings/system.sh usbmount"'
+ARGS='--exec-on-drive "/usr/bin/sudo /srv/http/bash/settings/system.sh usbadd" --exec-on-remove "/usr/bin/sudo /srv/http/bash/settings/system.sh usbremove"'
