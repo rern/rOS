@@ -1,1 +1,0 @@
-ARGS='--exec-on-drive "/usr/bin/sudo /srv/http/bash/settings/system.sh usbmount"'
