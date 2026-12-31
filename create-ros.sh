@@ -5,14 +5,13 @@ trap 'START=; rm -f /var/lib/pacman/db.lck; exit 1' EXIT SIGINT
 . DATA
 cmdline_txt="\
 root=$PARTID_R rw rootwait plymouth.enable=0 dwc_otg.lpm_enable=0 fsck.repair=yes isolcpus=3 console=tty3 \
-quiet loglevel=0 logo.nologo vt.global_cursor_default=0
+quiet loglevel=0 logo.nologo vt.global_cursor_default=0 snd_bcm2835.enable_headphones=1
 "
 config_txt="\
 disable_overscan=1
 disable_splash=1
-dtparam=audio=on
 dtparam=sd_poll_once=on
-hdmi_force_hotplug=1
+dtoverlay=vc4-kms-v3d
 max_usb_current=1
 usb_max_current_enable=1
 "
@@ -138,7 +137,6 @@ if [[ -e /bin/firefox ]]; then
 	mv /usr/share/X11/xorg.conf.d/{10,45}-evdev.conf             # reorder
 else
 	cmdline_txt=${cmdline_txt/tty3*/tty1}
-	config_txt=$( sed '/hdmi_force_hotplug/ d' <<< $config_txt )
 	rm -f $dir_systemd/{bootsplash,localbrowser}* $dirsystem/localbrowser.conf
 	rm -rf /lib/firefox
 fi
